@@ -3295,6 +3295,13 @@ body {
 .topic-link:hover { color:#171717; }
 .topic-link:focus-visible { outline:2px solid #715016; outline-offset:5px; }
 .topic-photo { margin:18px 0 0; }
+.topic-photo-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:18px; }
+.topic-photo-grid .topic-photo { margin:0; }
+.topic-photo-grid .topic-photo img { width:100%; max-height:none; }
+.topic-photo-grid figcaption { margin-top:5px; font-size:13px; }
+@media (max-width:540px) {
+ .topic-photo-grid { grid-template-columns:1fr; }
+}
 .topic-photo img { display:block; max-width:100%; width:auto; max-height:300px; height:auto; object-fit:contain; border-radius:3px; }
 @media(max-width:700px) {
  .topics-section { padding:26px 0; }
