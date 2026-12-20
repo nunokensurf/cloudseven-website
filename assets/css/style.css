@@ -80,7 +80,7 @@ p+p { margin-top:1em }
 .hero { isolation:isolate; position:relative; overflow:hidden; background:#090a0c; color:white }
 .slides,.hero::before,.hero::after { position:absolute; inset:0; z-index:-1; content:""; pointer-events:none }
 .slides { z-index:-3 }
-.slides img { position:absolute; height:100%; width:90%; right:-9%; top:0; opacity:0; transition:opacity .9s ease; object-position:50% 39%; filter:saturate(.84) contrast(1.06); mask-image:linear-gradient(to right,transparent,#000 25%) }
+.slides img { position:absolute; height:100%; width:76%; right:-3%; top:0; opacity:0; transition:opacity .9s ease; object-position:50% 39%; filter:saturate(.84) contrast(1.06); mask-image:linear-gradient(to right,transparent,#000 25%) }
 .slides img:nth-child(2) { width:67%; right:0; object-position:50% 4% }
 .slides img:nth-child(3) { width:83%; right:-4%; object-position:center }
 .slides img.active { opacity:1 }
@@ -229,8 +229,11 @@ dialog button { flex:none }
 .methods h3:first-child,.fees h3:first-child { margin-top:0 }
 .voices { display:grid; grid-template-columns:repeat(3,1fr); gap:4% }
 .voice-card { padding-top:22px; border-top:3px solid var(--ink) }
-.voice-type { display:inline-block; font-weight:700; font-size:.92rem; color:#75520c }
-.voice-heading h3 { margin:17px 0 24px; line-height:1.6; font-size:clamp(1.16rem,1.58vw,1.62rem); text-wrap:pretty }
+.voice-heading { display:grid; grid-template-columns:clamp(64px,5.75vw,84px) 1fr; gap:6px 14px; margin-bottom:22px; align-items:center }
+.voice-photo { grid-row:1/3; width:100%; aspect-ratio:64/76; border-radius:3px }
+.voice-type { font-weight:700; font-size:.92rem; color:#75520c; line-height:1.45; align-self:end }
+.voice-heading h3 { line-height:1.55; font-size:clamp(1.05rem,1.42vw,1.3rem); align-self:start; word-break:keep-all; overflow-wrap:anywhere }
+.stories #pathways .feature-pic img { object-position:40% 25% }
 .voice-body p { color:#3f4449 }
 .school-list { list-style:none; padding:0; display:grid; grid-template-columns:repeat(2,1fr); gap:8px 14px; margin-top:26px }
 .school-list li { border-bottom:1px solid #ffffff35; padding:6px 0 }
@@ -332,7 +335,16 @@ footer { background:var(--black); color:white }
   .gallery .pair { flex-wrap:wrap; gap:20px }
   .gallery .heading { flex-direction:column; align-items:start; gap:7px }
 }
+/* Fit the full team beside the headline on narrow and portrait screens. */
+@media (min-width:741px) and (max-width:1023px), (min-width:1024px) and (max-aspect-ratio:4/3) {
+  .hero .slides img:first-child {
+    width:70%; right:-3%; height:min(100%,53vw); top:50%; transform:translateY(-50%);
+    mask-image:linear-gradient(to right,transparent,#000 17%),linear-gradient(transparent,#000 14%,#000 78%,transparent);
+    mask-composite:intersect;
+  }
+}
 @media (min-width:741px) and (max-width:1023px) {
+  .hero .slides img:first-child { width:63%; height:48vw }
   /* Keep both ends of the school group photo visible in the narrow side column. */
   .course.kids>div { align-self:center; aspect-ratio:1.57; height:auto; min-height:0 }
 }
@@ -349,6 +361,7 @@ footer { background:var(--black); color:white }
   .hero-in { min-height:clamp(615px,calc(94svh - var(--head)),800px); padding:clamp(205px,30svh,300px) 0 22px; gap:32px }
   .hero-text { margin:auto 0 0 }
   .hero .slides img,.hero .slides img:nth-child(2) { width:100%; right:0; height:74%; object-position:52% 34%; mask-image:none }
+  .hero .slides img:first-child { height:min(65%,88vw); mask-image:linear-gradient(#000 68%,transparent) }
   .hero .slides img:nth-child(2) { object-position:50% 5% }
   .hero::before { background:linear-gradient(0deg,#08090b 26%,#08090bcc 44%,#08090b66 62%,#08090b0a 85%),linear-gradient(90deg,#08090b54,transparent 86%) }
   .hero::after { background-size:44vw auto }
