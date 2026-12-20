@@ -154,7 +154,6 @@ blockquote { font-size:clamp(1.05rem,1.35vw,1.28rem); font-weight:550; line-heig
 .course>div { aspect-ratio:1.57; overflow:hidden; position:relative; background:var(--ink) }
 .course img { width:100%; height:100%; transition:transform .55s }
 .course:hover img,.frame:hover img { transform:scale(1.05) }
-.course.plus img { object-position:center 3% }
 .course span,.program-index { position:absolute; bottom:0; left:0; color:var(--gold); background:var(--black); padding:10px 26px 10px 15px; font:1rem Team; letter-spacing:.09em; clip-path:polygon(0 0,calc(100% - 15px) 0,100% 100%,0 100%) }
 .course h3 { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-block:20px 12px; letter-spacing:-.03em }
 .course p { color:var(--muted); margin-bottom:20px }
@@ -208,7 +207,6 @@ dialog button { flex:none }
 .program-card+.program-card { border-top:1px solid #c8cace }
 .program-intro { position:sticky; top:calc(var(--head) + 28px) }
 .program-intro img { width:100%; aspect-ratio:1.56; margin-bottom:18px }
-.program-plus img { object-position:50% 3% }
 .program-index { position:static; display:inline-block; margin-bottom:10px }
 .program-intro h2 { font-size:clamp(1.6rem,2.35vw,2.2rem); margin-bottom:12px }
 .program-intro em { font-style:normal; font-size:1.12rem; color:#815b10 }
@@ -333,6 +331,10 @@ footer { background:var(--black); color:white }
   .school-list { grid-template-columns:1fr }
   .gallery .pair { flex-wrap:wrap; gap:20px }
   .gallery .heading { flex-direction:column; align-items:start; gap:7px }
+}
+@media (min-width:741px) and (max-width:1023px) {
+  /* Keep both ends of the school group photo visible in the narrow side column. */
+  .course.kids>div { align-self:center; aspect-ratio:1.57; height:auto; min-height:0 }
 }
 @media (max-width:740px) {
   :root { --head:65px; --gutter:5.7vw; --section:54px }
