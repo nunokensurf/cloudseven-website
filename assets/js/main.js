@@ -40,10 +40,12 @@ function counter(controls, index, length) {
 function carousel(root, delay, advance) {
   const controls = root.querySelector('.controls');
   const toggle = controls.querySelector('.motion');
+  root.style.setProperty('--interval', delay + 'ms');
   let timer;
   let visible = false;
   function pause(value = true) {
     clearInterval(timer);
+    root.classList.toggle('playing', !value);
     toggle.classList.toggle('paused', value);
     toggle.setAttribute('aria-label', value ? '自動再生を開始' : '自動再生を停止');
     if (!value) timer = setInterval(() => {
@@ -67,13 +69,14 @@ if (hero) {
   function change(direction) {
     active = (active + direction + slides.length) % slides.length;
     slides.forEach((img, i) => {
+      img.classList.toggle('previous', i === (active + slides.length - 1) % slides.length);
       img.classList.toggle('active', i === active);
       img.setAttribute('aria-hidden', String(i !== active));
     });
     counter(hero, active, slides.length);
   }
   change(0);
-  const pause = carousel(hero, 10000, change);
+  const pause = carousel(hero, 14000, change);
   let start;
   hero.addEventListener('touchstart', e => { start = e.touches[0]; }, {passive:true});
   hero.addEventListener('touchend', e => {
