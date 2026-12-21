@@ -92,13 +92,13 @@ p+p { margin-top:1em }
 }
 .slides img { position:absolute; height:100%; right:-2.5%; top:0; opacity:0; translate:6% 0; transition:opacity 1.6s ease,translate 2.2s ease-in-out; filter:saturate(.92) contrast(1.04); mask-image:linear-gradient(to right,transparent,#000 25%) }
 .slides img.previous { translate:-6% 0 }
-.slides img:first-child {
+.slides img:is(:first-child,.huddle) {
   width:min(65%,50% + 168px); height:auto; max-height:100%; top:50%; transform:translateY(-50%); object-position:50% 43%;
   mask-image:linear-gradient(to right,transparent,#000 10%),linear-gradient(transparent,#000 14%,#000 83%,transparent);
   mask-composite:intersect;
 }
-.slides img:nth-child(2) { width:70%; object-position:50% 4% }
-.slides img:nth-child(3) { width:83%; right:-4%; object-position:center }
+.slides img.huddle { object-position:50% 23% }
+.slides img.bench { width:83%; right:-4%; object-position:center }
 .slides img.active { opacity:1; translate:0 0 }
 .hero:not(.playing) .slides img { transition-duration:.55s }
 .hero::before { z-index:-2; background:linear-gradient(90deg,#08090b 0%,#08090bf7 18%,#08090bd9 32%,#08090b48 43%,#08090b0a 67%),linear-gradient(0deg,#060709cf,transparent 33%,transparent 78%,#08090b59) }
@@ -353,7 +353,6 @@ footer { background:var(--black); color:white }
   .hero h1 { font-size:clamp(3.4rem,7.2vw,5rem) }
   .hero-in { min-height:clamp(580px,73svh,720px) }
   .hero .slides img { width:100%; right:-14% }
-  .hero .slides img:nth-child(2) { width:74%; right:-3% }
   .hero::before { background:linear-gradient(90deg,#08090b 14%,#08090b96 49%,#08090b08 87%),linear-gradient(0deg,#08090bc9,transparent 62%) }
   .news,.family .pair,.visit-guide,#fees,#players-area { grid-template-columns:1fr; gap:32px }
   .news .heading,.family .heading,.visit-guide .heading,#fees .heading { margin-bottom:0 }
@@ -381,7 +380,7 @@ footer { background:var(--black); color:white }
   .gallery .heading { flex-direction:column; align-items:start; gap:7px }
 }
 @media (min-width:741px) and (max-width:1023px) {
-  .hero .slides img:first-child { width:61%; right:-2.5% }
+  .hero .slides img:is(:first-child,.huddle) { width:61%; right:-2.5% }
   /* Keep both ends of the school group photo visible in the narrow side column. */
   .course.kids>div { align-self:center; aspect-ratio:1.57; height:auto; min-height:0 }
 }
@@ -398,9 +397,10 @@ footer { background:var(--black); color:white }
   .hero-in { min-height:clamp(615px,calc(94svh - var(--head)),800px); padding:max(clamp(205px,30svh,300px),min(56vw,345px)) 0 22px; gap:32px }
   .hero-text { margin:auto 0 0 }
   .slides { animation:none }
-  .hero .slides img,.hero .slides img:nth-child(2) { max-width:none; width:108%; right:-4%; height:74%; object-position:52% 34%; mask-image:none }
-  .hero .slides img:first-child { top:0; transform:none; translate:none; height:min(56%,81vw); object-position:50% 42%; mask-image:linear-gradient(#000 72%,transparent) }
-  .hero .slides img:nth-child(2) { object-position:50% 5% }
+  .hero .slides img { max-width:none; width:108%; right:-4%; height:74%; object-position:52% 34%; mask-image:none }
+  .hero .slides img:is(:first-child,.huddle) { top:0; transform:none; translate:none; height:min(56%,81vw); mask-image:linear-gradient(#000 72%,transparent) }
+  .hero .slides img:first-child { object-position:50% 42% }
+  .hero .slides img.huddle { object-position:50% 21%; height:min(56%,76vw) }
   .hero::before { background:linear-gradient(0deg,#08090b 26%,#08090bcc 44%,#08090b66 62%,#08090b0a 85%),linear-gradient(90deg,#08090b54,transparent 86%) }
   .hero::after { width:44vw }
   .scroll { display:none }
