@@ -481,13 +481,13 @@ footer { background:var(--black); color:white }
   .copyright small { font-size:.66rem }
 }
 @media (max-width:740px) and (prefers-reduced-motion:no-preference) {
-  /* The group pans once per appearance, holding each end briefly.
+  /* The team portrait and huddles pan once per appearance, holding each end briefly.
      Keep the final position until the outgoing slide has faded. */
-  .hero:where(:not(.manual)) .slides img:first-child[aria-hidden]:where(.active,.previous) {
+  .hero:where(:not(.manual)) .slides img:is(:first-child,.huddle)[aria-hidden]:where(.active,.previous) {
     width:136%; right:-18%; height:min(60%,96vw);
     animation:team-pan var(--interval) ease-in-out both paused;
   }
-  .hero .slides img:not(:first-child) { --pan:3.25%; animation:pan var(--interval) ease-in-out infinite alternate paused }
+  .hero .slides img.bench { --pan:3.25%; animation:pan var(--interval) ease-in-out infinite alternate paused }
   .hero.playing .slides img[aria-hidden] { animation-play-state:running }
 }
 @keyframes team-pan {
