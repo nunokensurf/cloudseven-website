@@ -397,10 +397,10 @@ footer { background:var(--black); color:white }
   .hero-in { min-height:clamp(615px,calc(94svh - var(--head)),800px); padding:max(clamp(205px,30svh,300px),min(56vw,345px)) 0 22px; gap:32px }
   .hero-text { margin:auto 0 0 }
   .slides { animation:none }
-  .hero .slides img { max-width:none; width:108%; right:-4%; height:74%; object-position:52% 34%; mask-image:none }
-  .hero .slides img:is(:first-child,.huddle) { top:0; transform:none; translate:none; height:min(56%,81vw); mask-image:linear-gradient(#000 72%,transparent) }
+  .hero .slides img { top:0; max-width:none; width:108%; right:50%; height:min(56%,81vw); transform:translateX(50%); translate:none; mask-image:linear-gradient(#000 72%,transparent) }
   .hero .slides img:first-child { object-position:50% 42% }
   .hero .slides img.huddle { object-position:50% 21%; height:min(56%,76vw) }
+  .hero .slides img.bench { object-position:50% 34%; height:min(56%,72vw) }
   .hero::before { background:linear-gradient(0deg,#08090b 26%,#08090bcc 44%,#08090b66 62%,#08090b0a 85%),linear-gradient(90deg,#08090b54,transparent 86%) }
   .hero::after { width:44vw }
   .scroll { display:none }
@@ -481,18 +481,21 @@ footer { background:var(--black); color:white }
   .copyright small { font-size:.66rem }
 }
 @media (max-width:740px) and (prefers-reduced-motion:no-preference) {
-  /* The team portrait and huddles pan once per appearance, holding each end briefly.
-     Keep the final position until the outgoing slide has faded. */
-  .hero:where(:not(.manual)) .slides img:is(:first-child,.huddle)[aria-hidden]:where(.active,.previous) {
-    width:136%; right:-18%; height:min(60%,96vw);
+  /* Keep the final position until the outgoing slide has faded. */
+  .hero:where(:not(.manual)) .slides img[aria-hidden]:is(.active,.previous) {
+    width:136%; height:min(60%,96vw);
     animation:team-pan var(--interval) ease-in-out both paused;
   }
-  .hero .slides img.bench { --pan:3.25%; animation:pan var(--interval) ease-in-out infinite alternate paused }
+  /* Scale the wide bench photo by height and pan across its full overflow. */
+  .hero:where(:not(.manual)) .slides img.bench[aria-hidden] {
+    width:auto; min-width:136%; height:80%;
+    --travel:calc(50% - 52vw);
+  }
   .hero.playing .slides img[aria-hidden] { animation-play-state:running }
 }
 @keyframes team-pan {
-  0%,8% { transform:translateX(12%) }
-  92%,100% { transform:translateX(-12%) }
+  0%,8% { transform:translateX(calc(50% + var(--travel,12%))) }
+  92%,100% { transform:translateX(calc(50% - var(--travel,12%))) }
 }
 @media (max-width:425px) {
   .mast .top-cta .suffix { display:none }
