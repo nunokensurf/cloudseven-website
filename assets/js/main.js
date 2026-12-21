@@ -46,6 +46,7 @@ function carousel(root, delay, advance) {
   function pause(value = true) {
     clearInterval(timer);
     root.classList.toggle('playing', !value);
+    if (!value) root.classList.remove('manual');
     toggle.classList.toggle('paused', value);
     toggle.setAttribute('aria-label', value ? '自動再生を開始' : '自動再生を停止');
     if (!value) timer = setInterval(() => {
@@ -67,6 +68,8 @@ if (hero) {
   const slides = [...hero.querySelectorAll('.slides img')];
   let active = 0;
   function change(direction) {
+    // Stepping back to the group manually should show everyone at once.
+    if (direction && !hero.classList.contains('playing')) hero.classList.add('manual');
     active = (active + direction + slides.length) % slides.length;
     slides.forEach((img, i) => {
       img.classList.toggle('previous', i === (active + slides.length - 1) % slides.length);
@@ -94,7 +97,7 @@ if (gallery) {
   const track = gallery.querySelector('#gallery-track');
   const frames = [...track.querySelectorAll('.frame')];
   const dialog = gallery.querySelector('dialog');
-  const preview = dialog.querySelector('img');
+  const preview = dialog.querySelector('.preview');
   const step = () => frames[1].offsetLeft - frames[0].offsetLeft;
   const last = () => Math.ceil((track.scrollWidth-track.clientWidth)/step());
   const position = () => track.scrollLeft >= track.scrollWidth-track.clientWidth-1
@@ -114,10 +117,11 @@ if (gallery) {
   let current = 0;
   function show(i) {
     current = (i+frames.length) % frames.length;
-    const image = frames[current].querySelector('img');
-    preview.src = image.src;
-    preview.alt = image.alt;
-    dialog.querySelector('span').textContent = (current+1)+' / '+frames.length;
+    // Reuse the thumbnail's full photo and its blur regions as one unit.
+    const photo = frames[current].querySelector('.gallery-photo').cloneNode(true);
+    photo.querySelector('img').loading = 'eager';
+    preview.replaceChildren(photo);
+    dialog.querySelector('[aria-live]').textContent = (current+1)+' / '+frames.length;
   }
   frames.forEach((frame, i) => frame.addEventListener('click', () => {
     pause();

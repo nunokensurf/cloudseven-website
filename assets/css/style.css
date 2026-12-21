@@ -170,7 +170,7 @@ blockquote { font-size:clamp(1.05rem,1.35vw,1.28rem); font-weight:550; line-heig
 .course { display:flex; flex-direction:column; min-width:0 }
 .course>div { aspect-ratio:1.57; overflow:hidden; position:relative; background:var(--ink) }
 .course img { width:100%; height:100%; transition:transform .55s }
-.course:hover img,.frame:hover img { transform:scale(1.05) }
+.course:hover img,.frame:hover .gallery-photo { transform:scale(1.05) }
 .course span,.program-index { position:absolute; bottom:0; left:0; color:var(--gold); background:var(--black); padding:10px 26px 10px 15px; font:1rem Team; letter-spacing:.09em; clip-path:polygon(0 0,calc(100% - 15px) 0,100% 100%,0 100%) }
 .course h3 { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-block:20px 12px; letter-spacing:-.03em }
 .course p { color:var(--muted); margin-bottom:20px }
@@ -198,13 +198,37 @@ dt { font-weight:700 }
 .gallery .count { white-space:nowrap }
 #gallery-track { display:flex; gap:14px; overflow:auto; margin:38px auto 0; scroll-snap-type:x mandatory; scrollbar-width:none; padding-inline:max(var(--gutter),calc(50vw - var(--width)/2)); scroll-padding-inline:max(var(--gutter),calc(50vw - var(--width)/2)) }
 #gallery-track::-webkit-scrollbar { display:none }
-.frame { flex:0 0 clamp(255px,23vw,365px); aspect-ratio:.72; position:relative; overflow:hidden; scroll-snap-align:start; background:#252629 }
-.frame img { position:absolute; inset:0; width:100%; height:100%; transition:transform .5s }
+.frame { --ratio:.72; flex:0 0 clamp(255px,23vw,365px); aspect-ratio:var(--ratio); position:relative; overflow:hidden; scroll-snap-align:start; background:#252629 }
+/* Keep the photograph and the blur regions in the same coordinate system,
+   including when the thumbnail is cropped or zoomed. */
+.gallery-photo { display:block; position:relative; aspect-ratio:var(--w) / var(--h); overflow:hidden; container-type:inline-size }
+.gallery-photo img { width:100%; height:100% }
+.frame .gallery-photo {
+  position:absolute; top:50%; left:50%; translate:-50% -50%;
+  width:max(100%,100% * var(--w) / var(--h) / var(--ratio)); transition:transform .5s;
+}
+.face-blur {
+  position:absolute; pointer-events:none; border-radius:50%; translate:-50% -50%;
+  left:calc(100% * var(--x) / var(--w)); top:calc(100% * var(--y) / var(--h));
+  width:calc(200% * var(--rx) / var(--w)); height:calc(200% * var(--ry) / var(--h));
+  background:#897d71;
+  -webkit-mask-image:radial-gradient(ellipse closest-side,#000 73%,transparent);
+  mask-image:radial-gradient(ellipse closest-side,#000 73%,transparent);
+}
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)) {
+  .face-blur {
+    background:transparent;
+    -webkit-backdrop-filter:blur(16px);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(clamp(8px,3.4cqw,26px));
+    backdrop-filter:blur(clamp(8px,3.4cqw,26px));
+  }
+}
 .frame .icon { position:absolute; bottom:14px; right:14px; filter:drop-shadow(0 1px 3px black) }
 .frame:focus-visible { outline-offset:-5px }
 dialog { color:white; background:transparent; padding:0; border:0; max-width:96vw; max-height:96svh }
 dialog::backdrop { background:#07080af7 }
-dialog img { max-height:78svh; max-width:92vw; object-fit:contain; margin:auto }
+dialog .gallery-photo { margin:auto; width:min(92vw,78svh * var(--w) / var(--h),var(--w) * 1px) }
 dialog>div { gap:20px; margin-top:12px }
 dialog button.close { position:fixed; top:15px; right:15px; z-index:3; background:#111c }
 dialog button { flex:none }
@@ -373,9 +397,9 @@ footer { background:var(--black); color:white }
   .top-cta .line { width:21px; height:21px }
   .hero-in { min-height:clamp(615px,calc(94svh - var(--head)),800px); padding:max(clamp(205px,30svh,300px),min(56vw,345px)) 0 22px; gap:32px }
   .hero-text { margin:auto 0 0 }
-  .slides { --pan:3.55% }
+  .slides { animation:none }
   .hero .slides img,.hero .slides img:nth-child(2) { max-width:none; width:108%; right:-4%; height:74%; object-position:52% 34%; mask-image:none }
-  .hero .slides img:first-child { top:0; transform:none; height:min(56%,81vw); object-position:50% 48%; mask-image:linear-gradient(#000 72%,transparent) }
+  .hero .slides img:first-child { top:0; transform:none; translate:none; height:min(56%,81vw); object-position:50% 42%; mask-image:linear-gradient(#000 72%,transparent) }
   .hero .slides img:nth-child(2) { object-position:50% 5% }
   .hero::before { background:linear-gradient(0deg,#08090b 26%,#08090bcc 44%,#08090b66 62%,#08090b0a 85%),linear-gradient(90deg,#08090b54,transparent 86%) }
   .hero::after { width:44vw }
@@ -455,6 +479,20 @@ footer { background:var(--black); color:white }
   .foot-cols nav { font-size:.88rem; gap:12px 25px }
   .copyright { letter-spacing:0 }
   .copyright small { font-size:.66rem }
+}
+@media (max-width:740px) and (prefers-reduced-motion:no-preference) {
+  /* The group pans once per appearance, holding each end briefly.
+     Keep the final position until the outgoing slide has faded. */
+  .hero:where(:not(.manual)) .slides img:first-child[aria-hidden]:where(.active,.previous) {
+    width:136%; right:-18%; height:min(60%,96vw);
+    animation:team-pan var(--interval) ease-in-out both paused;
+  }
+  .hero .slides img:not(:first-child) { --pan:3.25%; animation:pan var(--interval) ease-in-out infinite alternate paused }
+  .hero.playing .slides img[aria-hidden] { animation-play-state:running }
+}
+@keyframes team-pan {
+  0%,8% { transform:translateX(12%) }
+  92%,100% { transform:translateX(-12%) }
 }
 @media (max-width:425px) {
   .mast .top-cta .suffix { display:none }
