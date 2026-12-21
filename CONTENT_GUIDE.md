@@ -20,7 +20,7 @@
 ## 写真の更新
 
 1. 掲載許可を確認し、相手選手や背景の写り込み、位置情報にも配慮します。配布用の原本を残し、サイト用の画像を WebP 形式で `assets/court/` に用意します。
-2. トップは、トロフィーを囲む15人の集合写真 `friends.webp`（元画像 `gallery10.JPG`）、ゴール前の円陣 `club.webp`、コート中央の円陣 `school.webp`、ベンチ `bench.webp` の4枚です。差し替えるときは `src` と、指定があれば `srcset` の両方を確認してください。切り替え間隔は `assets/js/main.js` の `carousel(hero, 14000, change)` で設定します（14秒）。スマホの自動再生では4枚とも拡大し、1枚ずつ左側から右側まで順に見せます。横長のベンチ写真（class="bench"）は高さを基準に拡大し、写真の幅に合わせて移動幅を変えます。移動幅は `assets/css/style.css` で、スマホは `@keyframes team-pan` とベンチ用の `--travel`、パソコンは `--pan` で調整します。矢印やスワイプで写真を選んだ場合や、端末で動きを減らす設定をしている場合は、写真を拡大せずに静止表示します。
+2. トップは、トロフィーを囲む15人の集合写真 `friends.webp`（元画像 `gallery10.JPG`）、ゴール前の円陣 `club.webp`、コート中央の円陣 `school.webp`、ベンチ `bench.webp` の4枚です。差し替えるときは `src` と、指定があれば `srcset` の両方を確認してください。切り替え間隔は `assets/js/main.js` の `carousel(hero, 14000, change)` で設定します（14秒）。パソコンとスマホの自動再生では4枚とも拡大し、1枚ずつ左側から右側まで順に見せます。横長のベンチ写真（class="bench"）は写真の幅に合わせて移動幅を変えます。移動幅は `assets/css/style.css` で、スマホは `@keyframes team-pan` とベンチ用の `--travel`、パソコンは `@keyframes desktop-pan`、タブレットは `--pan` で調整します。矢印やスワイプで写真を選んだ場合や、端末で動きを減らす設定をしている場合は、写真を拡大せずに静止表示します。
 3. 募集写真は `practice-1.webp` から `practice-4.webp` です。画像を変更したら説明文と `alt` も合わせます。
 4. ギャラリーは `index.html` の `id="gallery-track"` に並んでいます。既存の `button class="frame"` を複製し、ファイル名、ボタンの `aria-label`、画像の `alt` を変更します。写真の枚数表示は読み込み時に自動で更新されます。初期表示の「19 PHOTOS」も変更してください。
    - `gallery-photo` の `--w` と `--h` に、サイト用画像の幅と高さをピクセル単位の数値で指定します。
